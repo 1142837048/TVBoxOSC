@@ -57,7 +57,6 @@ android {
             dimension "mode"
             minSdk 24
             ndk {
-                // Chaquopy 17 + Python 3.14 is 64-bit only; armeabi-v7a dropped
                 abiFilters 'arm64-v8a'
             }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-python.pro'
@@ -66,8 +65,8 @@ android {
             dimension "mode"
             minSdk 24
             ndk {
-                // NOTE: Python 3.14 has no 32-bit support; this flavor now builds arm64-v8a
-                abiFilters 'arm64-v8a'
+                // 32-bit Android TV / TV box flavor
+                abiFilters 'armeabi-v7a'
             }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-python.pro'
         }
@@ -90,6 +89,9 @@ android {
         }
         java64 {
             java.srcDirs += 'src/normal/java'
+        }
+        python {
+            java.srcDirs += 'src/python/java'
         }
         python32 {
             java.srcDirs += 'src/python/java'
